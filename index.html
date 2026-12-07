@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | CRT Interface</title>
+    <link rel="stylesheet" href="page-transition.css">
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -121,6 +122,21 @@
         .ch-bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
         .ch-br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
 
+        .volume-slider {
+            width: 0;
+            min-width: 0;
+            opacity: 0;
+            pointer-events: none;
+            accent-color: #7df9ff;
+            transition: width 180ms ease, opacity 180ms ease;
+        }
+        .volume-control:hover .volume-slider,
+        .volume-control:focus-within .volume-slider {
+            width: 7rem;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
         .power-off {
             animation: powerOff 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
@@ -154,27 +170,45 @@
                     </h1>
                     
                     <h2 class="acidic-font text-3xl md:text-4xl glow-text mt-6 opacity-90">
-                        YOUR NAME
+                        Tina Nguyen
                     </h2>
                 </div>
 
                 <!-- Game Menu -->
                 <div class="flex flex-col gap-6 mb-8">
-                    <a href="portfolio.html" id="start-btn"
+                    <a href="Art.html" id="start-btn"
                        class="menu-item group flex items-center text-4xl hover:text-white transition-colors duration-150 glow-text cursor-pointer w-fit">
                         <span class="opacity-0 group-hover:opacity-100 mr-4 transition-opacity duration-150">&gt;</span>
                         START
                     </a>
-                    <a href="#" id="about-btn"
+                    <a href="About.html" id="about-btn"
                        class="menu-item group flex items-center text-4xl hover:text-white transition-colors duration-150 glow-text cursor-pointer w-fit">
                         <span class="opacity-0 group-hover:opacity-100 mr-4 transition-opacity duration-150">&gt;</span>
                         ABOUT
                     </a>
-                    <button type="button" id="power-off-btn"
-                            class="menu-item group flex items-center text-4xl hover:text-white transition-colors duration-150 glow-text cursor-pointer w-fit bg-transparent border-0 p-0">
-                        <span class="opacity-0 group-hover:opacity-100 mr-4 transition-opacity duration-150">&gt;</span>
-                        POWER OFF
-                    </button>
+                    <div class="flex items-center gap-5">
+                        <button type="button" id="power-off-btn" aria-label="Power off" title="Power off"
+                                class="menu-item group flex items-center text-4xl hover:text-white transition-colors duration-150 glow-text cursor-pointer w-fit bg-transparent border-0 p-0">
+                            <span class="opacity-0 group-hover:opacity-100 mr-4 transition-opacity duration-150">&gt;</span>
+                            <svg aria-hidden="true" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v10"></path>
+                                <path d="M18.4 5.6a9 9 0 1 1-12.8 0"></path>
+                            </svg>
+                        </button>
+                        <div class="volume-control flex items-center gap-3">
+                            <button type="button" id="volume-btn" aria-label="Adjust sound volume" aria-controls="volume-slider" title="Adjust sound volume"
+                                    class="flex items-center text-4xl hover:text-white transition-colors duration-150 glow-text cursor-pointer bg-transparent border-0 p-0">
+                                <svg aria-hidden="true" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+                                    <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                                    <path d="M19 5a10 10 0 0 1 0 14"></path>
+                                </svg>
+                            </button>
+                            <input type="range" id="volume-slider" class="volume-slider"
+                                   min="0" max="100" value="100" step="1"
+                                   aria-label="Sound effects volume">
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -194,13 +228,9 @@
                     <span class="absolute top-2 left-4 text-xs opacity-50">[ FIG_01 ]</span>
                     <span class="absolute bottom-2 right-4 text-xs opacity-50">[ LOADING_DATA ]</span>
 
-                    <!-- PLACE YOUR IMAGE HERE -->
-                    <!-- Remove the text below and put your <img> tag here. 
-                         Use class="w-full h-full object-cover" to make it fill the space. -->
-                    <div class="text-center opacity-60 text-3xl glow-text">
-                        [ YOUR ILLUSTRATION HERE ]<br>
-                        <span class="text-xl">(Make it cover this whole box)</span>
-                    </div>
+                    <img src="Homepage_Illustration.png"
+                         alt="Digital illustration of a woman with long dark hair"
+                         class="homepage-illustration w-full h-full object-contain">
                     
                 </div>
             </div>
@@ -209,34 +239,45 @@
     </div>
 
     <script>
-        const hoverSound = new Audio('beep.mp3');
-        const clickSound = new Audio('beep.mp3');
+        const hoverSound = new Audio('47313572-ui-sounds-pack-5-19-359747.mp3');
+        const clickSound = new Audio('chisper-8-bit-menu-select-634748.mp3');
         const dropSound = new Audio('11325622-drop-sound-effect-240899.mp3');
 
-        hoverSound.volume = 0.2;
-        clickSound.volume = 0.5;
-        dropSound.volume = 0.8;
+        const soundEffects = [
+            { audio: hoverSound, baseVolume: 0.2 },
+            { audio: clickSound, baseVolume: 0.5 },
+            { audio: dropSound, baseVolume: 0.8 }
+        ];
+        const volumeSlider = document.getElementById('volume-slider');
+        const volumeButton = document.getElementById('volume-btn');
+
+        function updateVolume() {
+            const masterVolume = Number(volumeSlider.value) / 100;
+            soundEffects.forEach(({ audio, baseVolume }) => {
+                audio.volume = baseVolume * masterVolume;
+            });
+        }
+        updateVolume();
+        volumeSlider.addEventListener('input', updateVolume);
+        volumeButton.addEventListener('click', () => volumeSlider.focus());
 
         const menuItems = document.querySelectorAll('.menu-item');
+        const selectableControls = document.querySelectorAll('.menu-item, #volume-btn');
         const tvScreen = document.querySelector('.tv-screen');
         const powerOffScreen = () => tvScreen.classList.add('power-off');
 
-        menuItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
+        selectableControls.forEach(control => {
+            control.addEventListener('mouseenter', () => {
                 hoverSound.currentTime = 0;
-                hoverSound.play().catch(error => console.warn('Hover sound could not play:', error));
+                hoverSound.play().catch(error => console.warn('UI hover sound could not play:', error));
             });
         });
 
-        const startBtn = document.getElementById('start-btn');
-        startBtn.addEventListener('click', function(event) {
-            event.preventDefault();
-            clickSound.play().catch(error => console.warn('Click sound could not play:', error));
-            powerOffScreen();
-
-            setTimeout(() => {
-                window.location.href = this.href;
-            }, 800);
+        document.querySelectorAll('.menu-item:not(#power-off-btn), #volume-btn').forEach(control => {
+            control.addEventListener('click', () => {
+                clickSound.currentTime = 0;
+                clickSound.play().catch(error => console.warn('8-bit selection sound could not play:', error));
+            });
         });
 
         const powerOffBtn = document.getElementById('power-off-btn');

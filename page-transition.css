@@ -1,0 +1,36 @@
+.tv-frame {
+    animation: pageFadeIn 500ms ease-out both;
+}
+
+.tv-frame h1,
+.tv-frame .content-panel h2 {
+    animation: delayedFadeIn 500ms ease-out 220ms both;
+}
+
+.homepage-illustration {
+    animation: illustrationFadeUp 650ms ease-out 220ms both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes illustrationFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes delayedFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tv-frame,
+    .tv-frame h1,
+    .tv-frame .content-panel h2,
+    .homepage-illustration {
+        animation: none;
+    }
+}
