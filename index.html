@@ -239,9 +239,9 @@
     </div>
 
     <script>
-        const hoverSound = new Audio('47313572-ui-sounds-pack-5-19-359747.mp3');
-        const clickSound = new Audio('chisper-8-bit-menu-select-634748.mp3');
-        const dropSound = new Audio('11325622-drop-sound-effect-240899.mp3');
+        const hoverSound = new Audio('Audio/47313572-ui-sounds-pack-5-19-359747.mp3');
+        const clickSound = new Audio('Audio/chisper-8-bit-menu-select-634748.mp3');
+        const dropSound = new Audio('Audio/11325622-drop-sound-effect-240899.mp3');
 
         const soundEffects = [
             { audio: hoverSound, baseVolume: 0.2 },
@@ -273,8 +273,44 @@
             });
         });
 
-        document.querySelectorAll('.menu-item:not(#power-off-btn), #volume-btn').forEach(control => {
-            control.addEventListener('click', () => {
+        document.querySelectorAll('.menu-item, #volume-btn').forEach(control => {
+            control.addEventListener('click', event => {
+                if (control instanceof HTMLAnchorElement &&
+                    control.protocol === window.location.protocol &&
+                    (control.protocol === 'file:' || control.origin === window.location.origin) &&
+                    control.target.toLowerCase() !== '_blank' &&
+                    !control.hasAttribute('download') &&
+                    event.button === 0 &&
+                    !event.ctrlKey &&
+                    !event.metaKey &&
+                    !event.shiftKey &&
+                    !event.altKey &&
+                    !event.defaultPrevented) {
+                    event.preventDefault();
+
+                    let navigating = false;
+                    let navigationTimeout;
+                    const navigate = () => {
+                        if (navigating) {
+                            return;
+                        }
+
+                        navigating = true;
+                        clearTimeout(navigationTimeout);
+                        clickSound.removeEventListener('ended', navigate);
+                        window.location.assign(control.href);
+                    };
+
+                    navigationTimeout = setTimeout(navigate, 1500);
+                    clickSound.addEventListener('ended', navigate, { once: true });
+                    clickSound.currentTime = 0;
+                    clickSound.play().catch(error => {
+                        console.warn('8-bit selection sound could not play:', error);
+                        navigate();
+                    });
+                    return;
+                }
+
                 clickSound.currentTime = 0;
                 clickSound.play().catch(error => console.warn('8-bit selection sound could not play:', error));
             });
