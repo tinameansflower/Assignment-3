@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Tina Nguyen</title>
+    <link rel="stylesheet" href="page-transition.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="page.css">
+</head>
+<body>
+    <main class="tv-frame">
+        <div class="tv-screen about-screen">
+            <aside class="sidebar">
+                <header>
+                    <h1 class="page-title hero-title about-page-title resume-page-title">
+                        <span class="gradient-title">RESUME</span>
+                    </h1>
+                    <a class="wordmark" href="index.html" aria-label="Portfolio home">
+                        <span>PORT</span>
+                        <span>FOLIO</span>
+                        <span class="wordmark-name">Tina Nguyen</span>
+                    </a>
+                </header>
+                <nav class="side-nav" aria-label="Portfolio navigation">
+                    <a href="About.html">About me</a>
+                    <a href="Art.html">Art</a>
+                    <a class="back-link" href="index.html" aria-label="Back to home">&lt;</a>
+                </nav>
+            </aside>
+            <section class="content-panel resume-panel" id="resume-panel" aria-labelledby="resume-title">
+                <button class="gallery-close" id="resume-close" type="button"
+                        aria-label="Exit expanded Resume section" hidden>X</button>
+                <h2 id="resume-title">RESUME</h2>
+                <div class="resume-content">
+                    <div class="resume-toolbar">
+                        <p class="resume-updated">Last updated Jan 2026</p>
+                        <a class="resume-download" href="Resume%20TN.pdf" target="_blank" rel="noopener noreferrer">
+                            Open PDF
+                        </a>
+                    </div>
+                    <iframe class="resume-pdf" src="Resume%20TN.pdf" title="Tina Nguyen resume PDF">
+                        <p>Your browser cannot display the resume PDF.
+                            <a href="Resume%20TN.pdf" target="_blank" rel="noopener noreferrer">Open the resume PDF</a>.
+                        </p>
+                    </iframe>
+                    <section class="resume-certifications" aria-labelledby="resume-certifications-title">
+                        <h3 id="resume-certifications-title">CERTIFICATIONS</h3>
+                        <div class="resume-certification-grid">
+                            <figure>
+                                <a href="FoodHandlerCertification.jpg" target="_blank" rel="noopener noreferrer"
+                                   aria-label="Open Food Handler Certification image">
+                                    <img src="FoodHandlerCertification.jpg" alt="Food Handler Certificate awarded to Tina Nguyen">
+                                </a>
+                                <figcaption>Food Handler Certification</figcaption>
+                            </figure>
+                            <figure>
+                                <a href="TCPS2CoreCertification.png" target="_blank" rel="noopener noreferrer"
+                                   aria-label="Open TCPS 2: CORE 2022 certification image">
+                                    <img src="TCPS2CoreCertification.png" alt="TCPS 2: CORE 2022 Certificate of Completion awarded to Tina Nguyen">
+                                </a>
+                                <figcaption>TCPS 2: CORE 2022</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+                </div>
+                <button class="gallery-expand" id="resume-expand" type="button"
+                        aria-expanded="false" aria-controls="resume-panel">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3H3v5M3 3l7 7M16 3h5v5m0-5-7 7M8 21H3v-5m0 5 7-7m6 7h5v-5m0 5-7-7"></path>
+                    </svg>
+                    <span>FULL SCREEN</span>
+                </button>
+                <nav class="about-socials resume-socials" aria-label="Social links">
+                    <a href="https://www.instagram.com/tinameanstulip?utm_source=ig_web_button_share_sheet&amp;hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <circle cx="17.4" cy="6.6" r="1"></circle>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/tina-nguyen-420736335/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            <circle cx="7.5" cy="8" r="0.8"></circle>
+                            <path d="M7.5 11v6M11 17v-6m0 2.5a2.5 2.5 0 0 1 5 0V17"></path>
+                        </svg>
+                    </a>
+                    <button class="about-email-trigger" id="resume-email-trigger" type="button"
+                            aria-haspopup="dialog" aria-controls="resume-email-dialog" aria-label="Email Tina Nguyen">
+                        <span aria-hidden="true">@</span>
+                    </button>
+                </nav>
+            </section>
+        </div>
+    </main>
+    <dialog class="about-email-dialog" id="resume-email-dialog" aria-labelledby="resume-email-title">
+        <div class="about-email-heading">
+            <h2 id="resume-email-title">EMAIL</h2>
+            <button class="about-email-close" id="resume-email-close" type="button" aria-label="Close email popup">X</button>
+        </div>
+        <p>Copy this email address:</p>
+        <label class="about-email-label" for="resume-email-address">Email address</label>
+        <input class="about-email-address" id="resume-email-address" type="text"
+               value="tinameanstulip@gmail.com" readonly>
+        <button class="about-email-copy" id="resume-email-copy" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            <span>Copy email</span>
+        </button>
+        <p class="about-email-status" id="resume-email-status" aria-live="polite"></p>
+    </dialog>
+    <script>
+        const resumePanel = document.getElementById('resume-panel');
+        const resumeExpandButton = document.getElementById('resume-expand');
+        const resumeCloseButton = document.getElementById('resume-close');
+        const sidebar = document.querySelector('.sidebar');
+        const resumeEmailTrigger = document.getElementById('resume-email-trigger');
+        const resumeEmailDialog = document.getElementById('resume-email-dialog');
+        const resumeEmailAddress = document.getElementById('resume-email-address');
+        const resumeEmailCopyButton = document.getElementById('resume-email-copy');
+        const resumeEmailCloseButton = document.getElementById('resume-email-close');
+        const resumeEmailStatus = document.getElementById('resume-email-status');
+
+        function setResumeExpanded(expanded) {
+            resumePanel.classList.toggle('is-expanded', expanded);
+            resumeExpandButton.hidden = expanded;
+            resumeCloseButton.hidden = !expanded;
+            resumeExpandButton.setAttribute('aria-expanded', String(expanded));
+            sidebar.inert = expanded;
+
+            if (expanded) {
+                resumeCloseButton.focus();
+            } else {
+                resumeExpandButton.focus();
+            }
+        }
+
+        resumeExpandButton.addEventListener('click', () => setResumeExpanded(true));
+        resumeCloseButton.addEventListener('click', () => setResumeExpanded(false));
+        resumeEmailTrigger.addEventListener('click', () => {
+            resumeEmailStatus.textContent = '';
+            resumeEmailDialog.showModal();
+            resumeEmailAddress.focus();
+            resumeEmailAddress.select();
+        });
+        resumeEmailAddress.addEventListener('click', () => resumeEmailAddress.select());
+        resumeEmailCloseButton.addEventListener('click', () => resumeEmailDialog.close());
+        resumeEmailCopyButton.addEventListener('click', async () => {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                resumeEmailAddress.focus();
+                resumeEmailAddress.select();
+                resumeEmailStatus.textContent = 'Clipboard access is unavailable. The address is selected; copy it manually.';
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(resumeEmailAddress.value);
+                resumeEmailStatus.textContent = 'Email address copied.';
+            } catch {
+                resumeEmailAddress.focus();
+                resumeEmailAddress.select();
+                resumeEmailStatus.textContent = 'Could not copy automatically. The address is selected; copy it manually.';
+            }
+        });
+        window.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && resumePanel.classList.contains('is-expanded')) {
+                setResumeExpanded(false);
+            }
+        });
+    </script>
+    <script src="button-sounds.js"></script>
+</body>
+</html>
