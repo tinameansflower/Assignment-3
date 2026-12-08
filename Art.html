@@ -212,7 +212,11 @@
         const artworkZoomOut = document.getElementById('artwork-zoom-out');
         const artworkZoomIn = document.getElementById('artwork-zoom-in');
         const artworkZoomLevel = document.getElementById('artwork-zoom-level');
+        const artworkGrid = document.getElementById('artwork-grid');
+        const artworkCards = Array.from(artworkGrid.querySelectorAll('.artwork-card'));
         const artworkFigures = Array.from(document.querySelectorAll('#artwork-grid .artwork-figure'));
+        const artworkCarouselStage = document.querySelector('.artwork-carousel-stage');
+        const artworkCarouselDescriptionPanel = document.querySelector('.artwork-carousel .image-viewer-description');
         const artworkCarouselSlides = {
             'adventure-time': [
                 {
@@ -303,6 +307,43 @@ I created this drawing as a moment of beauty. The illustration sends the message
         let lastArtworkWheelNavigation = 0;
         let artworkZoom = 1;
 
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+            function revealArtworkCard(card) {
+                card.classList.add('is-visible');
+                artworkRevealObserver.unobserve(card);
+            }
+
+            const artworkRevealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        revealArtworkCard(entry.target);
+                    }
+                });
+            }, { root: artworkGrid, threshold: 0.1 });
+
+            artworkCards.forEach(card => {
+                card.classList.add('artwork-reveal-pending');
+                artworkRevealObserver.observe(card);
+            });
+
+            artworkGrid.addEventListener('scroll', () => {
+                const gridBottom = artworkGrid.getBoundingClientRect().bottom;
+                artworkCards.forEach(card => {
+                    if (card.getBoundingClientRect().top < gridBottom) {
+                        revealArtworkCard(card);
+                    }
+                });
+            }, { passive: true });
+        }
+
+        function animateArtworkViewer() {
+            artworkCarouselStage.classList.remove('artwork-is-entering');
+            artworkCarouselDescriptionPanel.classList.remove('artwork-is-entering');
+            void artworkCarouselStage.offsetWidth;
+            artworkCarouselStage.classList.add('artwork-is-entering');
+            artworkCarouselDescriptionPanel.classList.add('artwork-is-entering');
+        }
+
         function setGalleryExpanded(expanded) {
             galleryPanel.classList.toggle('is-expanded', expanded);
             galleryExpandButton.hidden = expanded;
@@ -334,6 +375,9 @@ I created this drawing as a moment of beauty. The illustration sends the message
             artworkCarouselTitle.textContent = slide.title;
             artworkCarouselDescription.textContent = slide.description;
             artworkCarouselCount.textContent = `${artworkCarouselIndex + 1} of ${currentArtworkCarouselSlides.length}`;
+            if (artworkCarousel.open) {
+                animateArtworkViewer();
+            }
         }
 
         function setArtworkZoom(zoom) {
@@ -376,6 +420,7 @@ I created this drawing as a moment of beauty. The illustration sends the message
         function openArtworkCard(figure) {
             showArtworkCard(artworkFigures.indexOf(figure));
             artworkCarousel.showModal();
+            animateArtworkViewer();
             artworkCarouselClose.focus();
         }
 
@@ -402,6 +447,8 @@ I created this drawing as a moment of beauty. The illustration sends the message
         artworkZoomIn.addEventListener('click', () => setArtworkZoom(artworkZoom + 0.25));
         artworkCarouselClose.addEventListener('click', () => artworkCarousel.close());
         artworkCarousel.addEventListener('close', () => {
+            artworkCarouselStage.classList.remove('artwork-is-entering');
+            artworkCarouselDescriptionPanel.classList.remove('artwork-is-entering');
             currentArtworkCarouselTrigger.setAttribute('aria-expanded', 'false');
             currentArtworkCarouselTrigger.focus();
         });
