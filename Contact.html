@@ -40,7 +40,8 @@
                 <p class="content-description" id="contact-description">
                     Have a project, opportunity, or question? Get in touch. Messages are sent through FormSubmit.
                 </p>
-                <form class="contact-form" id="contact-form">
+                <form class="contact-form" id="contact-form"
+                      action="https://formsubmit.co/tinameanstulip@gmail.com" method="POST">
                     <input type="hidden" name="_subject" value="website message">
                     <div class="contact-field">
                         <label for="contact-first-name">First name</label>
@@ -127,7 +128,7 @@
                 const result = await response.json();
 
                 if (!response.ok || (result.success !== true && result.success !== 'true')) {
-                    throw new Error(result.message || 'The email service did not accept the message.');
+                    throw new Error(result.message || `The email service returned status ${response.status}.`);
                 }
 
                 contactTitle.hidden = true;
@@ -137,7 +138,10 @@
                 contactSuccess.focus();
             } catch (error) {
                 console.error('Contact form submission failed:', error);
-                contactStatus.textContent = 'Your message could not be sent. Please try again in a moment.';
+                const errorMessage = error instanceof Error ? error.message : '';
+                contactStatus.textContent = errorMessage && errorMessage !== 'Failed to fetch'
+                    ? `Your message was not sent: ${errorMessage}`
+                    : 'Could not connect to the email service. Check your connection and try again.';
                 contactSubmit.disabled = false;
             }
         });
