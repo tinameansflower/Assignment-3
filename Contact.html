@@ -90,6 +90,55 @@
         const contactDescription = document.getElementById('contact-description');
         const contactSuccess = document.getElementById('contact-success');
         const contactSubmit = contactForm.querySelector('.contact-submit');
+        let typingAudioContext;
+
+        function playTypingSound() {
+            if (!window.AudioContext) {
+                return;
+            }
+
+            if (!typingAudioContext) {
+                typingAudioContext = new AudioContext();
+            }
+
+            if (typingAudioContext.state === 'suspended') {
+                typingAudioContext.resume().catch(error => {
+                    console.warn('Typing sound could not play:', error);
+                });
+            }
+
+            const now = typingAudioContext.currentTime;
+            const sampleCount = Math.floor(typingAudioContext.sampleRate * 0.03);
+            const buffer = typingAudioContext.createBuffer(1, sampleCount, typingAudioContext.sampleRate);
+            const samples = buffer.getChannelData(0);
+
+            for (let index = 0; index < sampleCount; index += 1) {
+                samples[index] = Math.random() * 2 - 1;
+            }
+
+            const source = typingAudioContext.createBufferSource();
+            const filter = typingAudioContext.createBiquadFilter();
+            const volume = typingAudioContext.createGain();
+            source.buffer = buffer;
+            filter.type = 'bandpass';
+            filter.frequency.value = 1800;
+            filter.Q.value = 0.7;
+            volume.gain.setValueAtTime(0.08, now);
+            volume.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+            source.connect(filter);
+            filter.connect(volume);
+            volume.connect(typingAudioContext.destination);
+            source.start(now);
+            source.stop(now + 0.03);
+        }
+
+        contactForm.addEventListener('input', event => {
+            if (event instanceof InputEvent && event.inputType === 'insertText' && event.data) {
+                for (const character of event.data) {
+                    playTypingSound();
+                }
+            }
+        });
 
         contactForm.addEventListener('submit', async event => {
             event.preventDefault();
