@@ -37,8 +37,11 @@
             </aside>
             <section class="content-panel contact-panel" aria-labelledby="contact-title">
                 <h2 id="contact-title">SEND A MESSAGE</h2>
-                <p class="content-description">Have a project, opportunity, or question? Get in touch.</p>
+                <p class="content-description" id="contact-description">
+                    Have a project, opportunity, or question? Get in touch. Messages are sent through FormSubmit.
+                </p>
                 <form class="contact-form" id="contact-form">
+                    <input type="hidden" name="_subject" value="website message">
                     <div class="contact-field">
                         <label for="contact-first-name">First name</label>
                         <input id="contact-first-name" name="firstName" type="text"
@@ -69,6 +72,12 @@
                     </div>
                     <p class="contact-status" id="contact-status" aria-live="polite" aria-atomic="true"></p>
                 </form>
+                <div class="contact-success" id="contact-success" role="status" aria-live="polite"
+                     aria-labelledby="contact-success-title" tabindex="-1" hidden>
+                    <h2 id="contact-success-title">THANK YOU!</h2>
+                    <p>I'll get back to you ASAAAAAP!!!!</p>
+                    <img src="catdance.gif" alt="Animated pixel cat dancing">
+                </div>
             </section>
         </div>
     </main>
@@ -76,7 +85,12 @@
         const contactForm = document.getElementById('contact-form');
         const contactStatus = document.getElementById('contact-status');
 
-        contactForm.addEventListener('submit', event => {
+        const contactTitle = document.getElementById('contact-title');
+        const contactDescription = document.getElementById('contact-description');
+        const contactSuccess = document.getElementById('contact-success');
+        const contactSubmit = contactForm.querySelector('.contact-submit');
+
+        contactForm.addEventListener('submit', async event => {
             event.preventDefault();
 
             if (!contactForm.reportValidity()) {
@@ -84,24 +98,48 @@
             }
 
             const formData = new FormData(contactForm);
-            const firstName = formData.get('firstName').toString().trim();
-            const lastName = formData.get('lastName').toString().trim();
-            const email = formData.get('email').toString().trim();
-            const phone = formData.get('phone').toString().trim() || 'Not provided';
-            const message = formData.get('message').toString().trim();
+            const firstName = formData.get('firstName')?.toString().trim() || '';
+            const lastName = formData.get('lastName')?.toString().trim() || '';
+            const email = formData.get('email')?.toString().trim() || '';
+            const phone = formData.get('phone')?.toString().trim() || 'Not provided';
+            const message = formData.get('message')?.toString().trim() || '';
 
-            const subject = `Portfolio inquiry from ${firstName} ${lastName}`;
-            const body = [
-                `Name: ${firstName} ${lastName}`,
-                `Email: ${email}`,
-                `Phone: ${phone}`,
-                '',
-                'Message:',
-                message
-            ].join('\n');
+            contactStatus.textContent = 'Sending your message...';
+            contactSubmit.disabled = true;
 
-            contactStatus.textContent = 'Opening your email app...';
-            window.location.href = `mailto:tinameanstulip@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/tinameanstulip@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: 'website message',
+                        _replyto: email,
+                        firstName,
+                        lastName,
+                        email,
+                        phone,
+                        message
+                    })
+                });
+                const result = await response.json();
+
+                if (!response.ok || (result.success !== true && result.success !== 'true')) {
+                    throw new Error(result.message || 'The email service did not accept the message.');
+                }
+
+                contactTitle.hidden = true;
+                contactDescription.hidden = true;
+                contactForm.hidden = true;
+                contactSuccess.hidden = false;
+                contactSuccess.focus();
+            } catch (error) {
+                console.error('Contact form submission failed:', error);
+                contactStatus.textContent = 'Your message could not be sent. Please try again in a moment.';
+                contactSubmit.disabled = false;
+            }
         });
     </script>
     <script src="button-sounds.js"></script>

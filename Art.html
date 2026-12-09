@@ -166,7 +166,10 @@
                     </svg>
                 </button>
                 <img class="image-viewer-image artwork-carousel-image" id="artwork-carousel-image"
-                     data-image-viewer-ignore alt="">
+                     data-image-viewer-ignore alt="" aria-describedby="artwork-pan-instructions">
+                <span class="visually-hidden" id="artwork-pan-instructions">
+                    When the image is zoomed in, drag it to look around.
+                </span>
                 <div class="artwork-zoom-controls" aria-label="Image zoom controls">
                     <button class="artwork-zoom-button" id="artwork-zoom-out" type="button"
                             aria-label="Zoom out" title="Zoom out">
@@ -311,6 +314,9 @@ I created this drawing as a moment of beauty. The illustration sends the message
         let artworkTouchStart = null;
         let lastArtworkWheelNavigation = 0;
         let artworkZoom = 1;
+        let artworkPanX = 0;
+        let artworkPanY = 0;
+        let artworkDrag = null;
 
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
             function revealArtworkCard(card) {
@@ -374,6 +380,8 @@ I created this drawing as a moment of beauty. The illustration sends the message
         function showArtworkCarouselSlide(index) {
             artworkCarouselIndex = (index + currentArtworkCarouselSlides.length) % currentArtworkCarouselSlides.length;
             const slide = currentArtworkCarouselSlides[artworkCarouselIndex];
+            artworkPanX = 0;
+            artworkPanY = 0;
             setArtworkZoom(1);
             artworkCarouselImage.src = slide.src;
             artworkCarouselImage.alt = slide.alt;
@@ -387,11 +395,74 @@ I created this drawing as a moment of beauty. The illustration sends the message
 
         function setArtworkZoom(zoom) {
             artworkZoom = Math.min(3, Math.max(0.5, zoom));
-            artworkCarouselImage.style.transform = `translate(-50%, -50%) scale(${artworkZoom})`;
+            updateArtworkPan();
             artworkZoomLevel.textContent = `${Math.round(artworkZoom * 100)}%`;
             artworkZoomOut.disabled = artworkZoom === 0.5;
             artworkZoomIn.disabled = artworkZoom === 3;
         }
+
+        function getArtworkPanLimits() {
+            const stageStyle = window.getComputedStyle(artworkCarouselStage);
+            const availableWidth = artworkCarouselStage.clientWidth -
+                parseFloat(stageStyle.paddingLeft) - parseFloat(stageStyle.paddingRight);
+            const availableHeight = artworkCarouselStage.clientHeight -
+                parseFloat(stageStyle.paddingTop) - parseFloat(stageStyle.paddingBottom);
+
+            return {
+                x: Math.max(0, (artworkCarouselImage.offsetWidth * artworkZoom - availableWidth) / 2),
+                y: Math.max(0, (artworkCarouselImage.offsetHeight * artworkZoom - availableHeight) / 2)
+            };
+        }
+
+        function updateArtworkPan() {
+            const limits = getArtworkPanLimits();
+            artworkPanX = Math.min(limits.x, Math.max(-limits.x, artworkPanX));
+            artworkPanY = Math.min(limits.y, Math.max(-limits.y, artworkPanY));
+            artworkCarouselImage.style.transform =
+                `translate(calc(-50% + ${artworkPanX}px), calc(-50% + ${artworkPanY}px)) scale(${artworkZoom})`;
+            artworkCarouselImage.classList.toggle('is-draggable', limits.x > 0 || limits.y > 0);
+        }
+
+        function finishArtworkDrag(event) {
+            if (!artworkDrag || event.pointerId !== artworkDrag.pointerId) {
+                return;
+            }
+
+            artworkDrag = null;
+            artworkCarouselImage.classList.remove('is-dragging');
+        }
+
+        artworkCarouselImage.addEventListener('load', updateArtworkPan);
+        artworkCarouselImage.addEventListener('pointerdown', event => {
+            const limits = getArtworkPanLimits();
+            if ((limits.x === 0 && limits.y === 0) || event.button !== 0) {
+                return;
+            }
+
+            event.preventDefault();
+            artworkDrag = {
+                pointerId: event.pointerId,
+                startX: event.clientX,
+                startY: event.clientY,
+                panX: artworkPanX,
+                panY: artworkPanY
+            };
+            artworkCarouselImage.classList.add('is-dragging');
+            artworkCarouselImage.setPointerCapture(event.pointerId);
+        });
+        artworkCarouselImage.addEventListener('pointermove', event => {
+            if (!artworkDrag || event.pointerId !== artworkDrag.pointerId) {
+                return;
+            }
+
+            artworkPanX = artworkDrag.panX + event.clientX - artworkDrag.startX;
+            artworkPanY = artworkDrag.panY + event.clientY - artworkDrag.startY;
+            updateArtworkPan();
+        });
+        artworkCarouselImage.addEventListener('pointerup', finishArtworkDrag);
+        artworkCarouselImage.addEventListener('pointercancel', finishArtworkDrag);
+        artworkCarouselImage.addEventListener('lostpointercapture', finishArtworkDrag);
+        window.addEventListener('resize', updateArtworkPan);
 
         function showArtworkCard(index) {
             currentArtworkFigureIndex = (index + artworkFigures.length) % artworkFigures.length;
@@ -490,6 +561,12 @@ I created this drawing as a moment of beauty. The illustration sends the message
             showArtworkCard(currentArtworkFigureIndex + Math.sign(delta));
         }, { passive: false });
         artworkCarousel.addEventListener('touchstart', event => {
+            if (event.target === artworkCarouselImage &&
+                artworkCarouselImage.classList.contains('is-draggable')) {
+                artworkTouchStart = null;
+                return;
+            }
+
             if (event.touches.length === 1) {
                 artworkTouchStart = {
                     x: event.touches[0].clientX,
