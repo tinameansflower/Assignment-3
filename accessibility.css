@@ -1,0 +1,127 @@
+/* Shared accessibility enhancements for every page. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10001;
+    transform: translateY(-160%);
+    padding: 0.75rem 1rem;
+    border: 2px solid currentColor;
+    border-radius: 0.25rem;
+    background: #fff;
+    color: #000;
+    font: 700 1.1rem/1 VT323, monospace;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main:focus,
+[role="button"]:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+:root[data-theme="light"] main:focus,
+:root[data-theme="light"] [role="button"]:focus-visible,
+:root[data-theme="light"] a:focus-visible,
+:root[data-theme="light"] button:focus-visible,
+:root[data-theme="light"] input:focus-visible,
+:root[data-theme="light"] textarea:focus-visible,
+:root[data-theme="light"] select:focus-visible,
+:root[data-theme="light"] [tabindex]:focus-visible {
+    outline-color: #174f5b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .skip-link,
+    .theme-toggle,
+    .content-panel,
+    .tv-frame,
+    .tv-screen,
+    dialog {
+        border: 1px solid CanvasText;
+    }
+
+    .gradient-title,
+    .glow-text,
+    .wordmark,
+    .page-title {
+        color: CanvasText;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        text-shadow: none;
+    }
+
+    :focus-visible,
+    [tabindex]:focus-visible,
+    [role="button"]:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+    }
+}
+
+@media (max-width: 640px), (max-height: 500px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .tv-frame {
+        max-height: none;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        align-items: flex-start;
+        padding: 0.75rem;
+    }
+
+    body > .tv-frame {
+        width: calc(100vw - 1.5rem);
+        height: auto;
+        min-height: calc(100vh - 1.5rem);
+    }
+
+    body > .tv-frame .tv-screen {
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 4.5rem);
+        gap: 1.5rem;
+        overflow-y: auto;
+    }
+
+    body > .tv-frame .tv-screen > .w-1\/3,
+    body > .tv-frame .tv-screen > .w-2\/3 {
+        width: 100%;
+    }
+
+    body > .tv-frame .tv-screen > .w-1\/3 {
+        min-height: 18rem;
+    }
+
+    body > .tv-frame .tv-screen > .w-2\/3 {
+        height: 16rem;
+        padding-left: 0;
+    }
+}
