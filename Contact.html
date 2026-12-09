@@ -138,10 +138,7 @@
                 contactSuccess.focus();
             } catch (error) {
                 console.error('Contact form submission failed:', error);
-                const errorMessage = error instanceof Error ? error.message : '';
-                contactStatus.textContent = errorMessage && errorMessage !== 'Failed to fetch'
-                    ? `Your message was not sent: ${errorMessage}`
-                    : 'Could not connect to the email service. Check your connection and try again.';
+                contactStatus.textContent = 'Message could not be sent! Try again in a bit.';
                 contactSubmit.disabled = false;
             }
         });
