@@ -1,0 +1,150 @@
+:root {
+    --theme-bg: #000;
+    --theme-frame: #111;
+    --theme-frame-border: #333;
+    --theme-screen: #05080a;
+    --theme-screen-end: #000;
+    --theme-text: #f3f1eb;
+    --theme-heading: #fff;
+    --theme-muted: rgba(235, 234, 228, 0.65);
+    --theme-panel: rgba(5, 8, 10, 0.94);
+    --theme-control: rgba(5, 5, 5, 0.92);
+}
+
+:root[data-theme="light"] {
+    --page-accent: #174f5b;
+    --page-accent-rgb: 23, 79, 91;
+    --theme-bg: #dfeaed;
+    --theme-frame: #c5d3d6;
+    --theme-frame-border: #8aa2a7;
+    --theme-screen: #eef4f3;
+    --theme-screen-end: #dce8e7;
+    --theme-text: #18343a;
+    --theme-heading: #10262b;
+    --theme-muted: rgba(24, 52, 58, 0.68);
+    --theme-panel: rgba(236, 243, 242, 0.96);
+    --theme-control: rgba(238, 244, 243, 0.96);
+}
+
+body {
+    background: var(--theme-bg) !important;
+    color: var(--theme-text) !important;
+}
+
+.tv-frame {
+    background: var(--theme-frame) !important;
+    border-color: var(--theme-frame-border) !important;
+}
+
+.tv-screen {
+    background: radial-gradient(circle at center, var(--theme-screen) 0%, var(--theme-screen-end) 100%) !important;
+}
+
+:root[data-theme="light"] .scanlines {
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(23, 79, 91, 0.055) 3px,
+        rgba(23, 79, 91, 0.055) 4px
+    );
+}
+
+:root[data-theme="light"] .page-title,
+:root[data-theme="light"] .content-panel h2,
+:root[data-theme="light"] .image-viewer-description h2,
+:root[data-theme="light"] .about-panel h3,
+:root[data-theme="light"] .resume-panel h3 {
+    color: var(--theme-heading);
+}
+
+:root[data-theme="light"] .content-description,
+:root[data-theme="light"] .artwork-figure figcaption,
+:root[data-theme="light"] .image-viewer-description p {
+    color: var(--theme-muted);
+}
+
+:root[data-theme="light"] .content-panel,
+:root[data-theme="light"] .artwork-image-frame,
+:root[data-theme="light"] .gallery-expand,
+:root[data-theme="light"] .gallery-close,
+:root[data-theme="light"] .image-viewer,
+:root[data-theme="light"] .image-viewer-close,
+:root[data-theme="light"] .artwork-zoom-controls,
+:root[data-theme="light"] .about-email-dialog,
+:root[data-theme="light"] .resume-toolbar {
+    background: var(--theme-panel);
+}
+
+:root[data-theme="light"] .image-viewer::backdrop,
+:root[data-theme="light"] .about-email-dialog::backdrop {
+    background: rgba(220, 232, 231, 0.92);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 10000;
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--theme-frame-border);
+    border-radius: 999px;
+    background: var(--theme-control);
+    box-shadow: 0 0 18px rgba(var(--page-accent-rgb), 0.12);
+}
+
+.theme-option {
+    min-width: 3.5rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.theme-option[aria-pressed="true"] {
+    background: var(--page-accent);
+    color: var(--theme-bg);
+}
+
+.theme-option:focus-visible {
+    outline: 2px solid var(--theme-text);
+    outline-offset: 2px;
+}
+
+:root[data-theme="light"] .theme-option[aria-pressed="true"] {
+    color: #fff;
+}
+
+:root[data-theme="light"] .gradient-title {
+    background: linear-gradient(to bottom, #10262b, #174f5b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(23, 79, 91, 0.25));
+}
+
+:root[data-theme="light"] .glow-text,
+:root[data-theme="light"] .side-nav a,
+:root[data-theme="light"] .wordmark {
+    color: var(--theme-text);
+    text-shadow: 0 0 6px rgba(23, 79, 91, 0.18);
+}
+
+:root[data-theme="light"] .side-nav a:hover,
+:root[data-theme="light"] .side-nav a:focus-visible,
+:root[data-theme="light"] .menu-item:hover,
+:root[data-theme="light"] .menu-item:focus-visible {
+    color: #10262b;
+}
+
+@media (max-width: 640px) {
+    .theme-toggle {
+        top: 0.35rem;
+        right: 0.35rem;
+    }
+}
