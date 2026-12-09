@@ -218,7 +218,7 @@ body {
 
 .content-description {
     margin: 0.7rem 0 1rem;
-    color: rgba(235, 234, 228, 0.65);
+    color: var(--theme-muted);
     font-size: 1.5rem;
     text-align: center;
 }
@@ -280,7 +280,7 @@ body {
 
 .artwork-figure figcaption {
     padding-top: 0.25rem;
-    color: rgba(235, 234, 228, 0.65);
+    color: var(--theme-muted);
     font-size: clamp(0.8rem, 1.3vw, 1.1rem);
     text-align: center;
 }
@@ -461,7 +461,7 @@ body {
 }
 
 .contact-field label {
-    color: rgba(var(--page-accent-rgb), 0.82);
+    color: var(--theme-muted);
     font-size: 1.15rem;
 }
 
@@ -489,7 +489,7 @@ body {
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-    color: rgba(var(--page-accent-rgb), 0.45);
+    color: var(--theme-muted);
 }
 
 .contact-field input:focus-visible,
@@ -530,7 +530,6 @@ body {
 
 .contact-submit:disabled {
     cursor: wait;
-    opacity: 0.65;
 }
 
 .contact-submit:focus-visible {
@@ -541,7 +540,7 @@ body {
 .contact-status {
     min-height: 1.4rem;
     margin: 0;
-    color: rgba(var(--page-accent-rgb), 0.75);
+    color: var(--theme-muted);
     font-size: 1.1rem;
     text-align: right;
 }
@@ -578,7 +577,7 @@ body {
 .resume-updated {
     align-self: center;
     margin: 0;
-    color: rgba(var(--page-accent-rgb), 0.75);
+    color: var(--theme-muted);
     font-size: 1.15rem;
 }
 
@@ -589,6 +588,7 @@ body {
     border: 1px solid rgba(var(--page-accent-rgb), 0.35);
     border-radius: 10px;
     background: #fff;
+    color: #10262b;
 }
 
 .resume-download {
@@ -660,7 +660,7 @@ body {
 
 .resume-certification-grid figcaption {
     padding-top: 0.25rem;
-    color: rgba(var(--page-accent-rgb), 0.75);
+    color: var(--theme-muted);
     font-size: 1.1rem;
     text-align: center;
 }
@@ -749,7 +749,7 @@ body {
 .about-placeholder {
     max-width: 42rem;
     margin: 3rem auto 0;
-    color: rgba(var(--page-accent-rgb), 0.65);
+    color: var(--theme-muted);
     font-size: 1.75rem;
     line-height: 1.35;
     text-align: center;
@@ -827,7 +827,7 @@ body {
 
 .image-viewer-description p {
     margin: 0;
-    color: rgba(var(--page-accent-rgb), 0.75);
+    color: var(--theme-muted);
     font-size: 1.5rem;
     line-height: 1.4;
 }
@@ -945,7 +945,7 @@ body {
 }
 
 .artwork-zoom-button:disabled {
-    color: rgba(var(--page-accent-rgb), 0.4);
+    color: var(--theme-muted);
     cursor: not-allowed;
 }
 
@@ -1002,7 +1002,7 @@ body {
 
 .artwork-carousel-count {
     margin-top: 1.5rem !important;
-    color: rgba(var(--page-accent-rgb), 0.65) !important;
+    color: var(--theme-muted) !important;
     font-size: 1.1rem !important;
     letter-spacing: 0.1em;
 }
@@ -1034,7 +1034,7 @@ body {
 
 .about-details p {
     margin: 0;
-    color: rgba(var(--page-accent-rgb), 0.75);
+    color: var(--theme-muted);
     font-size: 1.35rem;
     line-height: 1.35;
 }
@@ -1132,14 +1132,14 @@ body {
 
 .about-email-dialog > p {
     margin: 0.85rem 0;
-    color: rgba(var(--page-accent-rgb), 0.75);
+    color: var(--theme-muted);
     font-size: 1.3rem;
 }
 
 .about-email-label {
     display: block;
     margin-bottom: 0.35rem;
-    color: rgba(var(--page-accent-rgb), 0.8);
+    color: var(--theme-muted);
     font-size: 1.15rem;
 }
 

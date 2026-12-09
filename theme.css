@@ -6,7 +6,7 @@
     --theme-screen-end: #000;
     --theme-text: #f3f1eb;
     --theme-heading: #fff;
-    --theme-muted: rgba(235, 234, 228, 0.65);
+    --theme-muted: #c4c3bd;
     --theme-panel: rgba(5, 8, 10, 0.94);
     --theme-control: rgba(5, 5, 5, 0.92);
 }
@@ -21,7 +21,7 @@
     --theme-screen-end: #dce8e7;
     --theme-text: #18343a;
     --theme-heading: #10262b;
-    --theme-muted: rgba(24, 52, 58, 0.68);
+    --theme-muted: #40565a;
     --theme-panel: rgba(236, 243, 242, 0.96);
     --theme-control: rgba(238, 244, 243, 0.96);
 }
@@ -52,6 +52,7 @@ body {
 :root[data-theme="light"] .page-title,
 :root[data-theme="light"] .content-panel h2,
 :root[data-theme="light"] .image-viewer-description h2,
+:root[data-theme="light"] .about-email-dialog h2,
 :root[data-theme="light"] .about-panel h3,
 :root[data-theme="light"] .resume-panel h3 {
     color: var(--theme-heading);
@@ -99,8 +100,8 @@ body {
     height: 2rem;
     border: 0;
     border-radius: 999px;
-    background: transparent;
-    color: var(--theme-text);
+    background: #333;
+    color: #fff;
     font: inherit;
     font-size: 1rem;
     line-height: 1;
@@ -108,8 +109,8 @@ body {
 }
 
 .theme-option[aria-pressed="true"] {
-    background: var(--page-accent);
-    color: var(--theme-bg);
+    background: #174f5b;
+    color: #fff;
 }
 
 .theme-option:focus-visible {
@@ -145,6 +146,71 @@ body {
 :root[data-theme="light"] .contact-field input,
 :root[data-theme="light"] .contact-field textarea {
     background: rgba(238, 244, 243, 0.96);
+}
+
+:root[data-theme="light"] .gallery-expand,
+:root[data-theme="light"] .gallery-close {
+    transition: none;
+}
+
+:root[data-theme="light"] .gallery-expand:hover,
+:root[data-theme="light"] .gallery-close:hover,
+:root[data-theme="light"] .gallery-expand:focus-visible,
+:root[data-theme="light"] .gallery-close:focus-visible,
+:root[data-theme="light"] .contact-submit:hover,
+:root[data-theme="light"] .contact-submit:focus-visible,
+:root[data-theme="light"] .resume-download:hover,
+:root[data-theme="light"] .resume-download:focus-visible,
+:root[data-theme="light"] .about-socials a:hover,
+:root[data-theme="light"] .about-socials a:focus-visible,
+:root[data-theme="light"] .about-socials button:hover,
+:root[data-theme="light"] .about-socials button:focus-visible,
+:root[data-theme="light"] .image-viewer-close:hover,
+:root[data-theme="light"] .image-viewer-close:focus-visible,
+:root[data-theme="light"] .artwork-zoom-button:hover:not(:disabled),
+:root[data-theme="light"] .artwork-zoom-button:focus-visible,
+:root[data-theme="light"] .artwork-carousel-control:hover,
+:root[data-theme="light"] .artwork-carousel-control:focus-visible,
+:root[data-theme="light"] .about-email-copy:hover,
+:root[data-theme="light"] .about-email-copy:focus-visible,
+:root[data-theme="light"] .about-email-close:hover,
+:root[data-theme="light"] .about-email-close:focus-visible {
+    border-color: #174f5b;
+    background: #174f5b;
+    color: #fff;
+}
+
+:root[data-theme="light"] .image-viewer-close,
+:root[data-theme="light"] .artwork-carousel-control {
+    border-color: #174f5b;
+    background: var(--theme-panel);
+    color: #174f5b;
+}
+
+:root[data-theme="light"] .about-email-copy,
+:root[data-theme="light"] .about-email-close {
+    border-color: #174f5b;
+    background: var(--theme-panel);
+    color: #174f5b;
+}
+
+:root[data-theme="light"] .artwork-zoom-button:disabled {
+    color: var(--theme-muted);
+}
+
+.technical-label {
+    color: var(--theme-muted) !important;
+    opacity: 1;
+}
+
+#usb-status-bar {
+    background-color: #170d0d !important;
+    color: #fff !important;
+}
+
+#usb-status-bar .usb-module-label,
+#usb-status-bar .usb-module-content {
+    color: #fff !important;
 }
 
 @media (max-width: 640px) {
