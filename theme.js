@@ -27,6 +27,23 @@
         }
     }
 
+    function initTitleAnimation() {
+        document.querySelectorAll('h1 .gradient-title').forEach(title => {
+            const letters = document.createDocumentFragment();
+
+            Array.from(title.textContent).forEach((character, index) => {
+                const letter = document.createElement('span');
+                letter.className = 'title-letter';
+                letter.style.animationDelay = `${index * 45}ms`;
+                letter.textContent = character;
+                letters.appendChild(letter);
+            });
+
+            title.classList.add('title-animated');
+            title.replaceChildren(letters);
+        });
+    }
+
     const initialTheme = getInitialTheme();
     applyTheme(initialTheme);
 
@@ -64,7 +81,9 @@
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initThemeToggle);
+        document.addEventListener('DOMContentLoaded', initTitleAnimation);
     } else {
         initThemeToggle();
+        initTitleAnimation();
     }
 })();

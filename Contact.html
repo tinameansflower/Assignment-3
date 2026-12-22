@@ -92,8 +92,9 @@
         const contactSubmit = contactForm.querySelector('.contact-submit');
         let typingAudioContext;
 
-        function playTypingSound() {
+        async function playContactKeySound(isDeleting) {
             if (!window.AudioContext) {
+                console.warn('Typing sound is unavailable: AudioContext is unsupported.');
                 return;
             }
 
@@ -102,13 +103,17 @@
             }
 
             if (typingAudioContext.state === 'suspended') {
-                typingAudioContext.resume().catch(error => {
+                try {
+                    await typingAudioContext.resume();
+                } catch (error) {
                     console.warn('Typing sound could not play:', error);
-                });
+                    return;
+                }
             }
 
             const now = typingAudioContext.currentTime;
-            const sampleCount = Math.floor(typingAudioContext.sampleRate * 0.03);
+            const soundDuration = isDeleting ? 0.055 : 0.04;
+            const sampleCount = Math.floor(typingAudioContext.sampleRate * soundDuration);
             const buffer = typingAudioContext.createBuffer(1, sampleCount, typingAudioContext.sampleRate);
             const samples = buffer.getChannelData(0);
 
@@ -121,22 +126,26 @@
             const volume = typingAudioContext.createGain();
             source.buffer = buffer;
             filter.type = 'bandpass';
-            filter.frequency.value = 1800;
-            filter.Q.value = 0.7;
-            volume.gain.setValueAtTime(0.08, now);
-            volume.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+            filter.frequency.value = isDeleting ? 900 : 2200;
+            filter.Q.value = isDeleting ? 1.1 : 0.7;
+            volume.gain.setValueAtTime(isDeleting ? 0.15 : 0.18, now);
+            volume.gain.exponentialRampToValueAtTime(0.001, now + soundDuration);
             source.connect(filter);
             filter.connect(volume);
             volume.connect(typingAudioContext.destination);
             source.start(now);
-            source.stop(now + 0.03);
+            source.stop(now + soundDuration);
         }
 
         contactForm.addEventListener('input', event => {
-            if (event instanceof InputEvent && event.inputType === 'insertText' && event.data) {
-                for (const character of event.data) {
-                    playTypingSound();
-                }
+            if (!(event instanceof InputEvent)) {
+                return;
+            }
+
+            const isTyping = event.inputType === 'insertText' && event.data;
+            const isDeleting = event.inputType.startsWith('delete');
+            if (isTyping || isDeleting) {
+                void playContactKeySound(isDeleting);
             }
         });
 

@@ -18,6 +18,14 @@
     transform: translateY(0);
 }
 
+.home-menu-panel {
+    width: 51%;
+}
+
+.home-image-panel {
+    width: 49%;
+}
+
 main:focus,
 [role="button"]:focus-visible,
 a:focus-visible,
@@ -26,7 +34,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-    outline: 3px solid #fff;
+    outline: 3px solid var(--interaction-accent, #fff);
     outline-offset: 3px;
 }
 
@@ -111,16 +119,16 @@ select:focus-visible,
         overflow-y: auto;
     }
 
-    body > .tv-frame .tv-screen > .w-1\/3,
-    body > .tv-frame .tv-screen > .w-2\/3 {
+    body > .tv-frame .tv-screen > .home-menu-panel,
+    body > .tv-frame .tv-screen > .home-image-panel {
         width: 100%;
     }
 
-    body > .tv-frame .tv-screen > .w-1\/3 {
+    body > .tv-frame .tv-screen > .home-menu-panel {
         min-height: 18rem;
     }
 
-    body > .tv-frame .tv-screen > .w-2\/3 {
+    body > .tv-frame .tv-screen > .home-image-panel {
         height: 16rem;
         padding-left: 0;
     }
